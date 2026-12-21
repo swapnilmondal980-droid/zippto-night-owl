@@ -1,17 +1,9 @@
 """
 Build the compact files used by the Zippto Night Owl dashboard.
 
-Usage from the project root:
+Run from the project root:
 
     python zippto_dashboard/prepare.py cleaned
-
-This creates/updates:
-
-    zippto_dashboard/orders.csv.gz
-    zippto_dashboard/stores.csv
-    zippto_dashboard/experiment_assignment.csv
-    zippto_dashboard/cost_rider_by_hour.csv
-    zippto_dashboard/cost_sheet.json
 """
 
 import sys
@@ -31,28 +23,22 @@ PROJECT_DIR = SCRIPT_DIR.parent
 
 
 # ============================================================
-# ARGUMENT CHECK
+# ARGUMENT
 # ============================================================
 
 if len(sys.argv) != 2:
     raise SystemExit(
-        "Usage: python zippto_dashboard/prepare.py <data_dir>\n"
-        "Example: python zippto_dashboard/prepare.py cleaned"
+        "Usage: python zippto_dashboard/prepare.py <data_dir>"
     )
-
 
 DATA_DIR = Path(sys.argv[1])
 
-# Allow both:
-#   cleaned
-# and
-#   C:/Users/.../cleaned
 if not DATA_DIR.is_absolute():
     DATA_DIR = PROJECT_DIR / DATA_DIR
 
 if not DATA_DIR.exists():
     raise FileNotFoundError(
-        f"Data directory not found: {DATA_DIR}"
+        f"Data directory does not exist: {DATA_DIR}"
     )
 
 
@@ -66,8 +52,7 @@ experiment_file = DATA_DIR / "experiment_assignment_clean.csv"
 rider_file = DATA_DIR / "cost_rider_by_hour_clean.csv"
 cost_file = DATA_DIR / "cost_sheet_clean.json"
 
-
-required = [
+required_files = [
     orders_file,
     stores_file,
     experiment_file,
@@ -76,30 +61,30 @@ required = [
 ]
 
 missing = [
-    str(path)
-    for path in required
-    if not path.exists()
+    str(f)
+    for f in required_files
+    if not f.exists()
 ]
 
 if missing:
     raise FileNotFoundError(
-        "Missing required input files:\n"
+        "These required files are missing:\n\n"
         + "\n".join(missing)
     )
 
 
 # ============================================================
-# LOAD ORDERS
+# LOAD CLEANED ORDERS
 # ============================================================
 
 o = pd.read_csv(orders_file)
 
 
 # ============================================================
-# VALIDATION
+# VALIDATE REQUIRED COLUMNS
 # ============================================================
 
-required_order_columns = [
+required_columns = [
     "order_id",
     "customer_id",
     "store_id",
@@ -114,34 +99,41 @@ required_order_columns = [
     "is_test",
 ]
 
-missing_order_columns = [
-    col
-    for col in required_order_columns
-    if col not in o.columns
+missing_columns = [
+    c
+    for c in required_columns
+    if c not in o.columns
 ]
 
-if missing_order_columns:
+if missing_columns:
     raise ValueError(
-        "Missing columns in delivered_orders_clean.csv:\n"
-        + "\n".join(missing_order_columns)
+        "Missing columns in delivered_orders_clean.csv:\n\n"
+        + "\n".join(missing_columns)
     )
 
 
-assert o["order_id"].is_unique, (
-    "order_id is not unique in delivered_orders_clean.csv"
-)
+# ============================================================
+# VALIDATE DATA
+# ============================================================
 
-assert (o["status"] == "DELIVERED").all(), (
-    "delivered_orders_clean.csv contains non-DELIVERED rows"
-)
+if not o["order_id"].is_unique:
+    raise ValueError(
+        "order_id is not unique."
+    )
 
-assert not o["is_test"].fillna(False).any(), (
-    "delivered_orders_clean.csv contains test orders"
-)
+if not (o["status"] == "DELIVERED").all():
+    raise ValueError(
+        "delivered_orders_clean.csv contains non-DELIVERED rows."
+    )
+
+if o["is_test"].fillna(False).any():
+    raise ValueError(
+        "delivered_orders_clean.csv contains test orders."
+    )
 
 
 # ============================================================
-# TIMESTAMP
+# PARSE TIMESTAMP
 # ============================================================
 
 ts = pd.to_datetime(
@@ -150,14 +142,13 @@ ts = pd.to_datetime(
 )
 
 if ts.isna().any():
-    bad = int(ts.isna().sum())
     raise ValueError(
-        f"{bad} rows have invalid created_at_ist timestamps."
+        f"{ts.isna().sum()} rows have invalid created_at_ist values."
     )
 
 
 # ============================================================
-# BUILD COMPACT ORDER FILE
+# BUILD COMPACT ORDERS FILE
 # ============================================================
 
 out = o[
@@ -188,7 +179,7 @@ SCRIPT_DIR.mkdir(
 
 
 # ============================================================
-# WRITE COMPACT ORDER DATA
+# WRITE ORDERS
 # ============================================================
 
 orders_out = SCRIPT_DIR / "orders.csv.gz"
@@ -201,7 +192,7 @@ out.to_csv(
 
 
 # ============================================================
-# COPY DASHBOARD SUPPORT FILES
+# COPY SUPPORT FILES
 # ============================================================
 
 copy_map = {
@@ -219,7 +210,7 @@ for source, destination in copy_map.items():
 
 
 # ============================================================
-# VALIDATE GENERATED FILES
+# VALIDATE COST SHEET
 # ============================================================
 
 with open(
@@ -230,29 +221,38 @@ with open(
     json.load(f)
 
 
-check_orders = pd.read_csv(
+# ============================================================
+# FINAL CHECK
+# ============================================================
+
+check = pd.read_csv(
     orders_out,
     parse_dates=["ts"]
 )
 
-assert check_orders["order_id"].is_unique
-assert len(check_orders) == len(out)
+if not check["order_id"].is_unique:
+    raise ValueError(
+        "Generated orders.csv.gz contains duplicate order IDs."
+    )
+
+if len(check) != len(out):
+    raise ValueError(
+        "Generated orders.csv.gz has an unexpected row count."
+    )
 
 
-# ============================================================
-# SUMMARY
-# ============================================================
-
 print()
-print("Dashboard files prepared successfully.")
+print("==============================================")
+print("Dashboard files prepared successfully")
+print("==============================================")
 print()
-print(f"Source data:       {DATA_DIR}")
-print(f"Dashboard folder:  {SCRIPT_DIR}")
+print(f"Source:       {DATA_DIR}")
+print(f"Dashboard:    {SCRIPT_DIR}")
 print()
-print(f"Orders:            {len(out):,}")
-print(f"Orders file:       {orders_out}")
-print(f"Stores:            {SCRIPT_DIR / 'stores.csv'}")
-print(f"Experiment:        {SCRIPT_DIR / 'experiment_assignment.csv'}")
-print(f"Rider costs:       {SCRIPT_DIR / 'cost_rider_by_hour.csv'}")
-print(f"Cost sheet:        {SCRIPT_DIR / 'cost_sheet.json'}")
+print(f"Orders:       {len(out):,}")
+print(f"Orders file:  {orders_out}")
+print(f"Stores:       {SCRIPT_DIR / 'stores.csv'}")
+print(f"Experiment:   {SCRIPT_DIR / 'experiment_assignment.csv'}")
+print(f"Rider costs:  {SCRIPT_DIR / 'cost_rider_by_hour.csv'}")
+print(f"Cost sheet:   {SCRIPT_DIR / 'cost_sheet.json'}")
 print()
