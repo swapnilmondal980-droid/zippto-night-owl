@@ -1,0 +1,487 @@
+\documentclass[11pt,a4paper]{article}
+
+% ============================================================
+% Zippto Night Owl -- Final Report
+% ============================================================
+
+\usepackage[a4paper,margin=1.65cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{lastpage}
+\usepackage{caption}
+\usepackage{ragged2e}
+
+\definecolor{navy}{RGB}{23,54,93}
+\definecolor{bluegray}{RGB}{234,240,248}
+\definecolor{darkgray}{RGB}{75,75,75}
+\definecolor{green}{RGB}{30,110,70}
+\definecolor{red}{RGB}{150,45,45}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=navy,
+    urlcolor=navy,
+    citecolor=navy,
+    pdftitle={Zippto Night Owl Final Report},
+    pdfauthor={Swapnil Mondal}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Zippto Night Owl}
+\rhead{Final Report}
+\cfoot{\thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+
+\titleformat{\section}
+  {\Large\bfseries\color{navy}}
+  {\thesection}{0.6em}{}
+\titleformat{\subsection}
+  {\large\bfseries\color{navy}}
+  {\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{darkgray}}
+  {\thesubsubsection}{0.6em}{}
+
+\setlist[itemize]{leftmargin=1.5em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=2pt,topsep=3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.15}
+
+\newcommand{\Rs}{Rs\,}
+\newcommand{\pp}{\,pp}
+\newcommand{\pct}{\%}
+
+\begin{document}
+
+% ============================================================
+% TITLE PAGE
+% ============================================================
+
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{2.0cm}
+
+{\Huge\bfseries\color{navy} Zippto Night Owl \par}
+\vspace{0.5cm}
+{\LARGE Final Data Analysis Report \par}
+\vspace{1.0cm}
+
+\rule{0.82\textwidth}{1.2pt}
+\vspace{0.7cm}
+
+{\Large\bfseries Midnight--4 AM Delivery Economics, Experiment Analysis, and Dashboard \par}
+\vspace{1.1cm}
+
+\begin{tabular}{rl}
+\textbf{Analyst:} & Swapnil Mondal \\
+\textbf{Analysis period:} & 28 September 2026 onward \\
+\textbf{Night window:} & 00:00--03:59 IST \\
+\textbf{Experiment:} & Free delivery vs control \\
+\textbf{Deliverables:} & M1--M7 \\
+\end{tabular}
+
+\vfill
+
+\begin{minipage}{0.82\textwidth}
+\small
+\textbf{Executive conclusion.} Night delivery generates positive variable contribution per order before fixed night-store cost, but the current night volume does not cover the allocated fixed store cost. The observed night contribution is approximately \Rs{-21.52 per order after store cost, versus \Rs97.17 during the day. The free-delivery experiment materially increases night ordering frequency among treated users (+14.86\pct), but it does not improve unit economics: treatment night margin per user is \Rs19.17 lower than control. The strongest business case is therefore not blanket expansion of free delivery, but targeted improvement of night order density and economics, especially in Hyderabad and Gurugram.}
+\end{minipage}
+
+\vspace{0.8cm}
+\textit{This report is the final analytical report. The one-page M6 CFO memo and one-page M7 AI judgment are submitted separately.}
+
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ============================================================
+% EXECUTIVE SUMMARY
+% ============================================================
+
+\section{Executive Summary}
+
+Zippto launched midnight-to-4 AM delivery in four cities and randomly waived the delivery fee for roughly half of users. The analysis covers data quality, unit economics, twelve business questions, randomized-experiment results, an interactive dashboard, the CFO recommendation, and AI-assisted analysis judgment.
+
+\subsection{What the data says}
+
+\begin{itemize}
+    \item The cleaned dataset contains \textbf{316,981 delivered orders}. The cleaning process removed \textbf{3,702 duplicate rows}, standardized \textbf{13 city spellings to 4 canonical cities}, excluded test orders, and separated refunds from delivered transactions.
+    \item Post-launch, there were \textbf{173,726 delivered orders}: 29,343 night orders and 144,383 day orders. Night orders therefore represented \textbf{16.89\pct} of delivered orders.
+    \item Night orders had lower average basket size than day orders: \textbf{Rs475.08 vs Rs575.30}.
+    \item Night operational on-time performance was better than day performance: \textbf{80.31\pct vs 66.58\pct}.
+    \item After allocated night-store cost, night contribution was approximately \textbf{Rs-21.52 per order}, compared with \textbf{Rs97.17 per day order}. Night contribution was approximately \textbf{Rs-631.5k in total} over the observed launch period.
+    \item Hyderabad had the weakest night economics at approximately \textbf{Rs-52.14 contribution per night order}; Gurugram was next at Rs-50.65.
+    \item The free-delivery experiment increased night orders per assigned user by \textbf{14.86\pct} (+0.0966 orders per user), with a highly significant difference, but night margin per user fell by approximately \textbf{Rs19.17}. The frequency gain therefore does not compensate for the cost of the treatment.
+    \item Night conversion did not show a statistically significant increase (+0.353 percentage points, $p\approx0.377$), and night AOV was effectively unchanged (+Rs0.99, $p\approx0.708$).
+\end{itemize}
+
+\subsection{Business recommendation}
+
+Do not scale blanket free night delivery in its current form. The evidence supports keeping the night service only where incremental density can cover the fixed night-store burden, while focusing operational and commercial interventions on weak cities and low-density store-nights. Free delivery should be treated as a targeted acquisition/frequency lever rather than a blanket night-pricing policy.
+
+% ============================================================
+% DATA AND METHODOLOGY
+% ============================================================
+
+\section{Data and Methodology}
+
+The analysis uses the cleaned transaction and supporting files produced during M1, with delivered orders as the primary analytical population for unit economics and business questions. Refunds are linked back to delivered base orders using \texttt{base\_order\_id} when calculating net business measures. The experiment assignment is joined at customer level.
+
+\subsection{Core definitions}
+
+\begin{itemize}
+    \item \textbf{Night}: orders created from 00:00 through 03:59 IST, from launch onward.
+    \item \textbf{Day}: all other delivered orders in the post-launch comparison window.
+    \item \textbf{Night store cost}: Rs2,300 per night-enabled store per night. For a store-night with orders, the fixed cost is allocated across that store-night's orders. Store-nights with no orders are kept as explicit fixed-cost observations.
+    \item \textbf{Contribution}: revenue contribution from goods and delivery fee minus rider cost, packaging cost, and allocated night-store cost.
+    \item \textbf{Repeat rate}: among customers with at least one order in the selected slice, the proportion with at least two orders in that slice.
+    \item \textbf{On-time}: delivered minutes less than or equal to promised minutes.
+\end{itemize}
+
+\subsection{Experiment methodology}
+
+The experiment compares customers assigned to \texttt{free\_delivery} and \texttt{control}. User-level outcomes were constructed for night orders, night GMV, and night contribution/margin, with zero filled for users without night orders where appropriate. The main experiment results use confidence intervals and hypothesis tests rather than relying on point estimates alone. Weekly effects were also examined to detect novelty or fading treatment response.
+
+\subsection{Data sources}
+
+The main cleaned and analytical outputs are:
+
+\begin{itemize}
+    \item \texttt{cleaned/delivered\_orders\_clean.csv}
+    \item \texttt{cleaned/refunds\_clean.csv}
+    \item \texttt{cleaned/customers\_clean.csv}
+    \item \texttt{cleaned/experiment\_assignment\_clean.csv}
+    \item \texttt{m2\_outputs/*}, \texttt{m3\_outputs/*}, and \texttt{m4\_outputs/*}
+    \item \texttt{zippto\_dashboard/*} for the deployed M5 dashboard
+\end{itemize}
+
+% ============================================================
+% M1
+% ============================================================
+
+\section{M1 -- Data Quality and Cleaning}
+
+The purpose of M1 was to create a trustworthy analytical base before calculating business metrics. The quality checks focused on duplicate orders, city standardization, timestamps, refunds, test orders, and cross-file consistency.
+
+\subsection{Before/after quality checks}
+
+\begin{longtable}{p{0.54\textwidth}rr}
+\toprule
+\textbf{Check} & \textbf{Before / raw} & \textbf{After / cleaned} \\
+\midrule
+\endhead
+Orders rows & 340,249 & 335,647 non-test transactions \\
+Duplicate order IDs & 3,702 & removed \\
+Rows involved in duplicate IDs & 7,404 & 3,702 extra rows removed \\
+City spellings & 13 & 4 canonical cities \\
+Rows with city spelling changed & 102,359 & standardized \\
+Raw UTC rows & 102,224 & converted to IST timestamps \\
+Refund rows & 10,128 & 10,005 unique refund rows \\
+Test rows & 917 & 900 unique test IDs removed \\
+Delivered orders & -- & 316,981 \\
+Cancelled rows after cleaning & -- & 8,661 \\
+\bottomrule
+\end{longtable}
+
+\subsection{Integrity checks}
+
+All delivered orders had valid delivered-time measurements required for on-time analysis. After test-order removal, cross-file references between orders, customers, stores, and riders resolved successfully. City consistency across the corresponding order/customer/store/rider sources had zero mismatches.
+
+The cleaned order file therefore became the basis for all downstream business analysis. Importantly, the cleaned city field is \texttt{city}, and the analysis timestamp is \texttt{created\_at\_ist}.
+
+% ============================================================
+% M2
+% ============================================================
+
+\section{M2 -- Unit Economics}
+
+\subsection{Night versus day}
+
+\begin{table}[H]
+\centering
+\caption{Post-launch unit economics}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Metric} & \textbf{Night} & \textbf{Day} \\
+\midrule
+Orders & 29,343 & 144,383 \\
+Net revenue & Rs3,336,581.57 & Rs20,067,264.76 \\
+Rider cost & Rs1,701,894 & Rs5,026,270 \\
+Packaging cost & Rs205,401 & Rs1,010,681 \\
+Allocated store cost & Rs2,060,800 & Rs0 \\
+Contribution & Rs-631,513.43 & Rs14,030,313.76 \\
+Contribution / order & Rs-21.52 & Rs97.17 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+There were \textbf{896 store-nights} in the post-launch observation window, implying a fixed night-store cost of $896\times Rs2,300=Rs2,060,800$. No zero-order store-nights were observed in the actual post-launch data used for the M2 aggregate, although the dashboard retains logic to handle such cases explicitly.
+
+The economic gap is large: day contribution is approximately Rs97.17 per order, while night contribution after fixed night-store cost is approximately Rs-21.52 per order. Night demand is therefore not yet sufficient to absorb the fixed cost of operating the night network.
+
+\subsection{City-level night economics}
+
+\begin{table}[H]
+\centering
+\caption{Night contribution per order by city}
+\begin{tabular}{lr}
+\toprule
+\textbf{City} & \textbf{Contribution / night order} \\
+\midrule
+Bengaluru & Rs-1.77 \\
+Mumbai & Rs-9.41 \\
+Gurugram & Rs-50.65 \\
+Hyderabad & Rs-52.14 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Bengaluru is closest to break-even and should be treated differently from Hyderabad and Gurugram. The last two cities require either higher night order density, lower operating cost, better basket economics, or a narrower night footprint.
+
+\subsection{Hour-band view}
+
+\begin{table}[H]
+\centering
+\caption{Contribution per order by hour band}
+\begin{tabular}{lr}
+\toprule
+\textbf{Hour band} & \textbf{Contribution / order} \\
+\midrule
+00--03 & Rs-21.52 \\
+04--07 & Rs98.44 \\
+08--11 & Rs97.48 \\
+12--15 & Rs98.88 \\
+16--19 & Rs97.48 \\
+20--23 & Rs95.17 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The loss is concentrated in the actual night window rather than being a broad all-day margin problem. This supports a targeted decision about the midnight-to-4 AM service rather than a general concern about Zippto's order economics.
+
+% ============================================================
+% M3
+% ============================================================
+
+\section{M3 -- Twelve Business Questions}
+
+The twelve business questions were answered from the cleaned data and analytical outputs. The results below consolidate the final answers.
+
+\begin{longtable}{p{0.42\textwidth}p{0.49\textwidth}}
+\toprule
+\textbf{Business question} & \textbf{Answer} \\
+\midrule
+\endhead
+1. How many delivered orders are in the cleaned dataset? & 316,981 delivered orders. \\
+2. What is net GMV by city? & Bengaluru Rs32,123,771.74; Mumbai Rs29,164,027.49; Gurugram Rs17,017,372.66; Hyderabad Rs16,815,852.52. \\
+3. What share of delivered orders is at night? & 16.8904\pct. \\
+4. What is night vs day AOV? & Night Rs475.08; day Rs575.30. \\
+5. What is night vs day on-time performance? & Night 80.3122\pct; day 66.5840\pct. \\
+6. What is night vs day contribution per order? & Night Rs-21.52; day Rs97.17. \\
+7. Which city has the worst night economics? & Hyderabad, at approximately Rs-52.14 per night order. \\
+8. What is the night repeat rate? & 85.7159\pct (7,687 of 8,968 night customers). \\
+9. What is night vs day refund rate? & Night 2.7188\pct; day 1.8104\pct. \\
+10. How many duplicate rows were removed? & 3,702 extra duplicate rows. \\
+11. How many raw rows used UTC timestamps? & 102,224 rows. \\
+12. What is the experiment lift in night orders per user? & Free-delivery users: 0.746706; control: 0.650129; lift = 14.8550\pct. \\
+\bottomrule
+\end{longtable}
+
+One notable operating result is that night service has higher on-time performance than day service while still losing money per order after fixed store cost. This means the primary issue is not only service reliability; it is the economics of the volume and cost structure.
+
+% ============================================================
+% M4
+% ============================================================
+
+\section{M4 -- Experiment Analysis}
+
+\subsection{Randomization and sample}
+
+The experiment contained 21,098 treatment users and 20,902 control users. The analysis was performed at user level for key night outcomes, with zero outcomes retained for users without night orders to avoid conditioning away the treatment effect on participation.
+
+\subsection{Main treatment effects}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Free-delivery experiment results}
+\begin{tabularx}{\textwidth}{p{0.27\textwidth}p{0.18\textwidth}p{0.23\textwidth}X}
+\toprule
+\textbf{Outcome} & \textbf{Effect} & \textbf{95\% CI} & \textbf{Interpretation} \\
+\midrule
+Night conversion & +0.353 pp & [-0.431, +1.137] pp & Not significant; $p\approx0.377$. \\
+Night orders / user & +0.0966 & -- & +14.86\% lift; statistically significant. \\
+Night AOV & +Rs0.99 & [-Rs4.21, +Rs6.19] & No meaningful difference; $p\approx0.708$. \\
+Night margin / user & Rs-19.17 & [Rs-20.50, Rs-17.84] & Highly significant deterioration. \\
+All-order contribution / user & approx. Rs-14.15 & approx. [Rs-20.39, Rs-7.93] & Significant negative economic effect. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The treatment therefore changes behavior but does not create sufficient economic value. It increases frequency without improving AOV and lowers contribution per user.
+
+\subsection{Novelty over time}
+
+The weekly treatment effect on night order frequency declines substantially over the experiment:
+
+\begin{table}[H]
+\centering
+\caption{Weekly relative effect on night ordering}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Week & W1 & W2 & W3 & W4 & W5 & W6 & W7 & W8 \\
+\midrule
+Effect (\pct) & 36.57 & 27.19 & 12.05 & 14.42 & 10.19 & 12.51 & 7.47 & -0.03 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The near-zero eighth-week effect indicates strong novelty/fading. The experiment is therefore not evidence of a durable, profitable shift in behavior under the current free-delivery treatment.
+
+% ============================================================
+% M5
+% ============================================================
+
+\section{M5 -- Interactive Dashboard}
+
+A standalone Streamlit dashboard was built and deployed using compact dashboard-specific files. It provides filters for city, hour band, week, and experiment group, along with drill-downs from city to store to individual orders.
+
+\subsection{Dashboard capabilities}
+
+\begin{itemize}
+    \item Orders, Gross GMV, Gross AOV, contribution per order, repeat rate, and on-time rate.
+    \item Weekly order and contribution-per-order trends.
+    \item Drill-down by city, hour band, week, and experiment group.
+    \item City-to-store and store-to-order views.
+    \item Explicit treatment of night-store fixed cost.
+\end{itemize}
+
+\subsection{Deployment}
+
+The live dashboard is available at:\\
+\href{https://zippto-night-owl-zmdjasu2plrynvqvwmydjl.streamlit.app}{\textbf{https://zippto-night-owl-zmdjasu2plrynvqvwmydjl.streamlit.app}}
+
+The default post-launch view reconciles to 173,726 orders and approximately Rs97.00M Gross GMV. The dashboard's contribution-per-order metric is approximately Rs77.13 across the combined post-launch day and night population, consistent with the M2 totals.
+
+The dashboard labels distinguish \textbf{Gross GMV/Gross AOV} from contribution because refunds are not deducted in the dashboard display. This prevents confusion between operational gross sales measures and net/refunded business measures used in other analyses.
+
+% ============================================================
+% M6
+% ============================================================
+
+\section{M6 -- CFO Recommendation}
+
+The M6 CFO memo is submitted separately as a one-page management artifact. Its core recommendation is consistent with the quantitative evidence in this report:
+
+\begin{enumerate}
+    \item Do not scale blanket free delivery across the entire night user base in the current design.
+    \item Prioritize improvements in night order density and store utilization, with Hyderabad and Gurugram requiring the strongest intervention.
+    \item Treat Bengaluru as the closest-to-break-even market and the best candidate for controlled optimization or expansion tests.
+    \item Keep testing targeted offers, but require incremental contribution rather than order volume alone as the success criterion.
+\end{enumerate}
+
+The central CFO trade-off is simple: the experiment successfully increases night ordering frequency, but it does not produce enough incremental contribution to justify a blanket free-delivery policy.
+
+% ============================================================
+% M7
+% ============================================================
+
+\section{M7 -- AI Judgment}
+
+AI was used as a coding, analysis, and debugging assistant. It helped structure the M1--M4 analyses, write and troubleshoot code, calculate metrics, and build the M5 dashboard.
+
+The output was independently checked by rerunning calculations on the cleaned data, reconciling figures across M2/M3/M4 outputs, checking formulas and data counts, validating actual file paths and column names, and testing the deployed dashboard against known totals and city/night economics.
+
+One concrete place where AI was wrong was the dashboard data preparation and path handling. An earlier generated version expected files such as \texttt{cleaned/stores.csv}, although the actual cleaned project files were named \texttt{stores\_clean.csv}, \texttt{experiment\_assignment\_clean.csv}, \texttt{cost\_rider\_by\_hour\_clean.csv}, and \texttt{cost\_sheet\_clean.json}. The dashboard also initially used a relative path such as \texttt{open("cost\_sheet.json")}, which failed on Streamlit Cloud. These errors were caught by execution against the real project and deployment testing. The incorrect code was then corrected with the help of another AI, and the final app resolves dashboard files relative to \texttt{app.py}.
+
+The conclusion is that AI materially accelerated the workflow, but correctness came from verification against the actual data, reproducible calculations, and deployment tests rather than from accepting AI output at face value.
+
+% ============================================================
+% FINAL RECOMMENDATION
+% ============================================================
+
+\section{Final Recommendation}
+
+The evidence supports a \textbf{targeted, density-first strategy} for Zippto Night Owl rather than broad expansion of the current incentive structure.
+
+\begin{enumerate}
+    \item \textbf{Do not blanket-subsidize night delivery.} The free-delivery experiment increased frequency but reduced contribution per user.
+    \item \textbf{Increase orders per active night store.} The fixed Rs2,300 store-night burden is the central structural cost in the current model.
+    \item \textbf{Focus first on Hyderabad and Gurugram.} Their negative night contribution per order is far worse than Bengaluru and Mumbai.
+    \item \textbf{Use Bengaluru as the benchmark market.} Its night contribution is approximately Rs-1.77 per order, much closer to break-even.
+    \item \textbf{Make future experiments contribution-aware.} A successful experiment should improve contribution per user, not only conversion or orders.
+    \item \textbf{Test targeted offers rather than universal free delivery.} Target customers, stores, or time segments where incremental volume has a realistic path to covering incremental cost.
+\end{enumerate}
+
+\subsection{Decision rule for the next experiment}
+
+A next-generation Night Owl experiment should be considered successful only if it improves both behavior and economics: incremental night orders must translate into positive incremental contribution after rider, packaging, and relevant store-night costs. A statistically significant lift in orders alone should not be treated as sufficient evidence for scale.
+
+% ============================================================
+% LIMITATIONS
+% ============================================================
+
+\section{Limitations and Next Steps}
+
+The current analysis is strong enough for the challenge decision, but several limitations should be kept explicit:
+
+\begin{itemize}
+    \item The dashboard Gross GMV/Gross AOV view does not deduct refunds; net/refund-aware figures are handled separately in M3/M2 analyses.
+    \item The experiment's frequency lift fades materially by Week 8, so long-run behavior should not be inferred from the first weeks alone.
+    \item The report evaluates the observed launch period. Longer-term store-level capacity, rider availability, and customer lifetime effects would require more data.
+    \item The analysis is designed around contribution and variable economics, not full accounting profit. Any fixed corporate overhead outside the specified night-store cost is outside the presented contribution framework.
+\end{itemize}
+
+The recommended next step is a targeted experiment in selected cities/stores with a contribution-based stopping rule and sufficient duration to distinguish sustained behavior from novelty.
+
+% ============================================================
+% APPENDIX
+% ============================================================
+
+\appendix
+
+\section{Key Output Files}
+
+The final project repository contains the principal analysis and deployment artifacts used to reproduce the report:
+
+\begin{itemize}
+    \item \texttt{cleaned/}: cleaned transaction and supporting datasets.
+    \item \texttt{m1\_outputs/}: data-quality outputs.
+    \item \texttt{m2\_outputs/}: economics and store/city/hour analyses.
+    \item \texttt{m3\_outputs/}: business-question answer tables and supporting outputs.
+    \item \texttt{m4\_outputs/}: experiment effects, randomization balance, and novelty outputs.
+    \item \texttt{notebooks/}: M1/M2, M3, M4, and bonus analysis notebooks.
+    \item \texttt{zippto\_dashboard/}: Streamlit application and compact dashboard data.
+    \item M6 memo: separate one-page CFO memo PDF/LaTeX artifact.
+    \item M7 AI judgment: separate one-page AI-judgment PDF/LaTeX artifact.
+\end{itemize}
+
+\section{Reproducibility Notes}
+
+The analysis was developed from the cleaned project files and verified by rerunning calculations and by testing the deployed dashboard. The final repository is synchronized with the public GitHub repository used for deployment.
+
+\vfill
+
+\begin{center}
+\small\itshape
+End of report.
+\end{center}
+
+\end{document}
