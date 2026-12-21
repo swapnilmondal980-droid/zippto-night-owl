@@ -1,0 +1,65 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=1.65cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{parskip}
+
+\definecolor{navy}{RGB}{23,54,93}
+\definecolor{lightblue}{RGB}{234,240,248}
+
+\titleformat{\section}
+  {\large\bfseries\color{navy}}
+  {}
+  {0pt}
+  {}
+
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{navy}}
+  {}
+  {0pt}
+  {}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE\bfseries\color{navy} M7 -- AI Judgment}\\[4pt]
+    {\small How AI was used, checked, and one concrete place where it was wrong}
+\end{center}
+
+\vspace{4pt}
+
+\section*{Where AI helped}
+
+AI helped accelerate the data-analysis workflow by structuring the M1--M4 analysis, writing and debugging Python code, calculating business and experiment metrics, and building the M5 Streamlit dashboard. It was particularly useful for turning the challenge requirements into reproducible checks and dashboard components.Building M5 Streamlit dashboard was totally new so I was dependent on Ai to learn how to deploy and make it work.
+
+\section*{How I checked it}
+
+I did not treat AI output as ground truth. I reran the code on the cleaned data, checked row counts and data-quality results, reconciled M2/M3/M4 figures across outputs, manually checked key formulas, and tested the deployed dashboard against known totals and city/night economics. I also checked the actual project files, paths, columns, and GitHub/Streamlit deployment behavior.
+
+\section*{One place where AI was wrong}
+
+The AI-generated dashboard/data-preparation code initially used incorrect file names and path assumptions. For example, it tried to read files such as \texttt{cleaned/stores.csv}, while the actual project used \texttt{stores\_clean.csv}, \texttt{experiment\_assignment\_clean.csv}, \texttt{cost\_rider\_by\_hour\_clean.csv}, and \texttt{cost\_sheet\_clean.json}. It also initially used relative paths such as \texttt{open("cost\_sheet.json")}, which failed on Streamlit Cloud.
+
+These errors were caught by running the code against the actual project files and testing the deployed dashboard. The inputs were corrected, and the dashboard was changed to resolve files relative to \texttt{app.py} using \texttt{Path(\_\_file\_\_).resolve().parent}.
+
+\section*{Judgment}
+
+AI was useful as a coding, analysis, and debugging assistant, but its output required independent verification. The final decisions and reported numbers were based on the actual cleaned data, reproduced calculations, cross-checks, and deployment tests rather than on AI suggestions alone.
+
+\vfill
+
+\begin{center}
+\small\itshape
+Use AI to accelerate analysis; use the data and reproducible checks to decide whether it is correct.
+\end{center}
+
+\end{document}
+```
