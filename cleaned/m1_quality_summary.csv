@@ -1,0 +1,11 @@
+file,issue,rows_affected,fix
+orders.csv,Duplicate order IDs,3702,"Removed 3,702 duplicate rows after timestamp/city normalization"
+orders.csv,City spelling variants,102359,Mapped 13 raw spellings to 4 canonical cities
+orders.csv,UTC timestamps,102224,Converted legacy_pos timestamps to IST
+orders.csv,Refund rows,10128,Retained as negative financial transactions
+orders.csv,Test rows,917,Excluded from business analysis
+customers.csv,Data-quality issues,0,No fix required
+riders.csv,Data-quality issues,0,No fix required
+stores.csv,Data-quality issues,0,No fix required
+experiment_assignment.csv,Data-quality issues,0,No fix required
+cost_rider_by_hour.csv,Data-quality issues,0,No fix required

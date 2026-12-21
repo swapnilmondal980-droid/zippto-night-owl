@@ -1,0 +1,97 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[top=0.55in,bottom=0.5in,left=0.65in,right=0.65in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{charter}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{microtype,booktabs,tabularx,enumitem,xcolor,pgfplots}
+\pgfplotsset{compat=1.16}
+\definecolor{ink}{HTML}{14263D}
+\definecolor{accent}{HTML}{A63D2F}
+\definecolor{soft}{HTML}{A7AFBA}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist{leftmargin=13pt,itemsep=3pt,topsep=2pt,parsep=0pt}
+\pagestyle{empty}
+\newcommand{\head}[1]{\par\vspace{9pt}{\sffamily\bfseries\color{ink}#1}\par\vspace{1pt}{\color{soft}\hrule}\vspace{4pt}}
+\newcommand{\fig}[3]{\begin{minipage}[t]{0.235\textwidth}{\sffamily\bfseries\fontsize{19}{22}\selectfont\color{#1}#2}\par{\sffamily\footnotesize\raggedright #3\par}\end{minipage}}
+\begin{document}
+{\sffamily\footnotesize\color{ink}\textbf{ZIPPTO NIGHT OWL}\hfill CFO decision memo \textbar{} 21 December 2026}
+
+\vspace{3pt}{\color{ink}\hrule height 2pt}\vspace{11pt}
+
+{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont Keep the midnight pilot.\\ Do not scale free delivery yet.\par}
+
+\vspace{4pt}
+Continue only in selected cities and stores. Before any wider rollout, we need to see that the extra ordering from free delivery lasts and that unit economics can improve.
+
+\vspace{9pt}
+\fig{accent}{$-$Rs\,21.52}{contribution per night order (day: $+$Rs\,97.17)}\hfill
+\fig{accent}{$-$Rs\,631.5k}{total night contribution on 29,343 orders}\hfill
+\fig{ink}{$+$14.86\%}{night orders per user with free delivery}\hfill
+\fig{accent}{$-$Rs\,19.17}{night contribution per user with free delivery}
+
+\vspace{6pt}
+Night orders generate positive variable contribution (Rs\,48.71 each, after rider and packaging costs), but current volume does not absorb the allocated night-store cost (Rs\,70.23 per order). Sustainable extra volume could therefore close the gap: break-even needs about 42,300 orders over the same period, roughly 12,965 (44\%) more than the 29,343 delivered. This holds only if store cost stays fixed, stores have capacity, and per-order economics and service quality hold. Night average order value (AOV) is Rs\,475.08 (day: Rs\,575.30).
+
+\begin{minipage}[t]{0.48\textwidth}
+\head{Bengaluru is close to break-even}
+{\sffamily\footnotesize Contribution per night order after store cost, Rs}
+
+\begin{tikzpicture}
+\begin{axis}[xbar, width=\linewidth, height=5.2cm, xmin=-66, xmax=0,
+ y dir=reverse, ytick={1,2,3,4}, yticklabels={Bengaluru,Mumbai,Gurugram,Hyderabad},
+ axis x line=none, axis y line*=right, yticklabel pos=right, y axis line style={soft},
+ tick style={draw=none}, tick label style={font=\sffamily\footnotesize},
+ nodes near coords, nodes near coords style={font=\sffamily\footnotesize,/pgf/number format/fixed,/pgf/number format/precision=2,/pgf/number format/fixed zerofill},
+ bar width=11pt, enlarge y limits=0.18]
+\addplot[fill=accent,draw=none] coordinates {(-1.77,1) (-9.41,2) (-50.65,3) (-52.14,4)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\head{The ordering lift faded}
+{\sffamily\footnotesize Night-order lift from free delivery by week, \%}
+
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth, height=5.2cm, ymin=-4, ymax=45, xtick={1,...,8}, xticklabel={W\pgfmathprintnumber{\tick}},
+ axis y line=none, axis x line=bottom, x axis line style={soft}, tick style={draw=none},
+ tick label style={font=\sffamily\footnotesize}, nodes near coords,
+ nodes near coords style={font=\sffamily\scriptsize,above right,inner sep=1.5pt,/pgf/number format/fixed,/pgf/number format/precision=1,/pgf/number format/fixed zerofill},
+ enlarge x limits=0.09]
+\addplot[ink,line width=1.3pt,mark=*] coordinates {(1,36.57)(2,27.19)(3,12.05)(4,14.42)(5,10.19)(6,12.51)(7,7.47)(8,0)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{4pt}
+No city is currently contribution-positive after allocated night-store cost. Bengaluru is effectively near break-even, Mumbai is modestly negative, while Gurugram and Hyderabad remain materially negative..
+
+\head{Experiment results, night, per assigned user}
+{\sffamily\small
+\begin{tabularx}{\textwidth}{Xrrrr}
+ & Free delivery & Control & Difference & 95\% CI of difference\\
+\midrule
+Orders & 0.7467 & 0.6501 & $+$14.86\% & not reported\\
+Contribution (Rs) & $-$24.58 & $-$5.41 & $-$19.17 & $-$20.50 to $-$17.84\\
+AOV (Rs, users who ordered) & 475.54 & 474.54 & $+$0.99 & $-$4.21 to $+$6.19\\
+Conversion (points) & & & $+$0.353 & $-$0.431 to $+$1.137\\
+\bottomrule
+\end{tabularx}
+
+\vspace{2pt}\footnotesize $p$-values: contribution $4.88\times10^{-174}$; AOV 0.708; conversion about 0.377.}
+
+\head{What we should do}
+\begin{enumerate}
+\item \textbf{Continue midnight delivery selectively}, starting with the strongest city/store combinations, particularly those closest to break-even, and test whether volume can grow without weakening per-order economics.
+\item \textbf{Do not broadly subsidise delivery.} Free delivery lowers contribution per user and the observed frequency lift was essentially zero by week 8.
+\item \textbf{Extend the experiment} to test persistence and whether longer-term customer value repays the subsidy.
+\end{enumerate}
+\textbf{\color{accent}Scale only if} incremental contribution stays positive after all night operating costs, or measured long-term customer value clearly offsets the subsidy.
+
+\head{Limits of this evidence}
+{\small Only eight weeks of post-launch data. Shocks shared by a city, store or date may make user-level intervals and $p$-values look more certain than they are. AOV is conditional on users who ordered at night and therefore does not measure acquisition or conversion. Results depend on current night-store, rider and packaging costs.\par}
+
+\vfill
+{\color{soft}\hrule}\vspace{3pt}
+{\sffamily\scriptsize Source: M1 cleaned data, M2 unit-economics analysis, M4 randomised free-delivery experiment. Night is 00:00--04:00 IST. Launch: 28 September 2026. Contribution is net revenue less rider, packaging and allocated night-store costs where applicable.\par}
+\end{document}

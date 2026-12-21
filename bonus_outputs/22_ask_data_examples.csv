@@ -1,0 +1,10 @@
+question,answer
+Is night delivery losing money?,"Contribution per order: night Rs -21.52, day Rs 97.17."
+Do night users order more during the day?,"Day orders per user after launch: night users 3.44, others 3.44. Before launch: 3.45 vs 3.40. Descriptive only."
+What is the night share?,Night orders are 16.89% of delivered orders since launch.
+What is the four week forecast?,"last_week: week 9 ~3,538, week 10 ~3,538, week 11 ~3,538, week 12 ~3,538 night orders."
+What is the peak hour?,"Busiest night hour starts 00:00 with 12,281 orders."
+What is the AOV?,"AOV: night Rs 475.08, day Rs 575.30."
+What is the break-even volume?,"About 42,308 night orders over the period, vs 29,343 delivered."
+What did free delivery do?,night_orders: +0.097 per user (95% CI 0.067 to 0.126); day_orders: +0.033 per user (95% CI -0.026 to 0.091); night_variable_cm: -12.477 per user (95% CI -14.155 to -10.799); night_allocated_cm: -19.171 per user (95% CI -20.500 to -17.842)
+How is Hyderabad performing?,"Hyderabad: 5,061 night orders, contribution Rs -52.14 per night order."

@@ -1,0 +1,101 @@
+#,Answer,Query used
+1,"316,981","
+SELECT COUNT(*)
+FROM delivered_orders_clean;
+"
+2,"Bengaluru: ₹32,123,771.74; Mumbai: ₹29,164,027.49; Gurugram: ₹17,017,372.66; Hyderabad: ₹16,815,852.52","
+SELECT
+    city,
+    SUM(delivered_gmv) - SUM(refunded_gmv) AS net_GMV
+FROM post_launch_orders
+LEFT JOIN refunds
+    ON refunds.base_order_id = orders.order_id
+GROUP BY city
+ORDER BY net_GMV DESC;
+"
+3,16.8904%,"
+SELECT
+    100.0 * SUM(CASE WHEN night = 1 THEN 1 ELSE 0 END)
+    / COUNT(*) AS night_share_pct
+FROM post_launch_delivered_orders;
+"
+4,Night ₹475.08; Day ₹575.30,"
+SELECT
+    night_day,
+    AVG(gmv) AS AOV
+FROM post_launch_delivered_orders
+GROUP BY night_day;
+"
+5,Night 80.3122%; Day 66.5840%,"
+SELECT
+    night_day,
+    AVG(
+        CASE
+            WHEN delivered_minutes <= promised_minutes
+            THEN 1
+            ELSE 0
+        END
+    ) * 100 AS on_time_pct
+FROM post_launch_delivered_orders
+GROUP BY night_day;
+"
+6,Night ₹-21.52; Day ₹97.17,"
+FROM the validated M2 night_day_economics table:
+
+CM/order =
+(Net revenue
+ - rider cost
+ - packaging cost
+ - night store cost)
+ / orders
+"
+7,Hyderabad: ₹-52.14,"
+SELECT
+    city,
+    contribution_margin / orders
+        AS CM_per_order
+FROM city_night_day_economics
+WHERE period = 'Night'
+ORDER BY CM_per_order ASC
+LIMIT 1;
+"
+8,"85.7159% (7,687/8,968)","
+WITH night_customer_counts AS (
+    SELECT
+        customer_id,
+        COUNT(*) AS night_orders
+    FROM post_launch_delivered_orders
+    WHERE night = 1
+    GROUP BY customer_id
+)
+SELECT
+    100.0
+    * SUM(CASE WHEN night_orders >= 2 THEN 1 ELSE 0 END)
+    / COUNT(*)
+    AS night_repeat_rate
+FROM night_customer_counts;
+"
+9,Night 2.7188%; Day 1.8104%,"
+SELECT
+    night_day,
+    SUM(refunded_gmv) / SUM(gmv) * 100
+        AS refund_rate_pct
+FROM base_order_refund_link
+GROUP BY night_day;
+"
+10,"3,702","
+orders[""order_id""].duplicated(keep=""first"").sum()
+"
+11,"102,224","
+orders[""created_at""].astype(str).str.endswith(""Z"").sum()
+"
+12,Free delivery 0.746706; Control 0.650129; Lift 14.8550%,"
+SELECT
+    experiment_group,
+    SUM(night_orders)
+    / COUNT(*) AS night_orders_per_assigned_user
+FROM assigned_users
+LEFT JOIN night_orders_by_customer
+    USING(customer_id)
+GROUP BY experiment_group;
+"
