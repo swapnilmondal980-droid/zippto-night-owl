@@ -479,7 +479,7 @@ k[2].metric(
 )
 
 k[3].metric(
-    "Margin / order",
+    "Contribution / order",
     f"Rs {margin_per_order:,.2f}"
 )
 
@@ -518,7 +518,7 @@ with a:
 with b:
 
     st.subheader(
-        "Margin per order by week (Rs)"
+    "Contribution per order by week (Rs)"
     )
 
     st.line_chart(
