@@ -174,6 +174,8 @@ Run all cells in a notebook before moving to the next one. Running M1–M4 or th
 
 The notebooks include saved outputs from a successful run. Jupyter collapses code-cell outputs by default to keep the notebooks compact; use a cell's output toggle to reveal its results. Running cells again refreshes their saved outputs.
 
+Some wide notebook tables shorten long cell values with ellipses for display. The full values are saved in the corresponding result files: M1 quality details in [`results/m1/m1_quality_summary.csv`](results/m1/m1_quality_summary.csv), all 12 M3 answers and queries in [`results/m3/m3_answer_table.csv`](results/m3/m3_answer_table.csv), and the bonus ask-the-data examples in [`results/bonus/22_ask_data_examples.csv`](results/bonus/22_ask_data_examples.csv).
+
 To launch the dashboard locally after installing the dependencies:
 
 ```bash
