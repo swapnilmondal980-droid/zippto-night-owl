@@ -63,7 +63,7 @@ The analysis uses the cleaned transaction and supporting files produced in M1, w
 \subsection{Experiment methodology}
 The experiment compares customers assigned to free delivery or control. User-level outcomes were built for night orders, night GMV and night contribution, with zeros for users without night orders. Results use confidence intervals and hypothesis tests, and weekly effects were examined for novelty.
 \subsection{Data sources}
-Cleaned files in \texttt{data/cleaned/}, economics in \texttt{results/m2/}, answers in \texttt{results/m3/}, experiment results in \texttt{results/m4/}, dashboard data and app in \texttt{dashboard/}, and bonus tables in \texttt{results/bonus/}.
+Cleaned files in \texttt{data/cleaned/}, economics in \texttt{results/m2/}, answers in \texttt{results/m3/}, experiment results in \texttt{results/m4/}, dashboard data in \texttt{dashboard/} and bonus tables in \texttt{results/bonus/}. The deployed dashboard is in \texttt{dashboard/}.
 
 \section{M1 -- Data Quality and Cleaning}
 M1 created a trustworthy base before any business metric was calculated. The checks cover duplicate orders, city standardisation, timestamps, refunds, test orders and cross-file consistency.
@@ -211,7 +211,7 @@ The next step is a targeted experiment in selected cities and stores with a cont
 \section*{Appendix A: Output files}
 \begin{itemize}
 \item \texttt{notebooks/}: M1 data quality, M2 unit economics, M3 questions, M4 experiment readout, M5 dashboard and bonus analysis.
-\item \texttt{data/cleaned/}, \texttt{results/m1/}--\texttt{results/m4/}: M1--M4 outputs.
+\item \texttt{data/cleaned/} and \texttt{results/m1/}--\texttt{results/m4/}: M1--M4 outputs.
 \item \texttt{dashboard/}: M5 dashboard application and bundled data.
 \item \texttt{report/memo/}: M6 CFO memo.
 \item \texttt{report/ai-judgement/}: M7 AI judgment.
@@ -219,7 +219,7 @@ The next step is a targeted experiment in selected cities and stores with a cont
 \item \texttt{dashboard/}: Streamlit application and compact dashboard data.
 \end{itemize}
 \section*{Appendix B: Reproducibility}
-Run the notebooks in order from the repository root. Each was re-run from the raw data and its outputs compared with the saved results. The live dashboard and this repository are the same code.
+The repository contains the raw data, notebooks and saved outputs needed to reproduce the analysis; run the notebooks in order from the repository root. A fresh clone was tested by installing the documented dependencies and successfully launching the Streamlit dashboard. The saved M1--M4 outputs were checked against the reported figures.
 
 \clearpage
 \includepdf[pages=-,pagecommand={\thispagestyle{empty}}]{../memo/M6_CFO_Memo.pdf}
