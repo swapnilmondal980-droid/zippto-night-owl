@@ -4,6 +4,25 @@
 
 The source dataset is the [Zippto Night Owl challenge archive](https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797833337810-zippto_night_owl_v1.1.zip).
 
+## How to navigate this repository
+
+Start at the repository root on the `main` branch and open the linked folder or file for the deliverable you need. The PDF deliverables have their editable LaTeX sources beside them in the same report folder.
+
+| Deliverable | Open this location | What you will find |
+| --- | --- | --- |
+| Final analysis report | [`report/final/`](report/final/) — [`PDF`](report/final/Zippto_Night_Owl_Final_Report.pdf) · [`LaTeX source`](report/final/Zippto_Night_Owl_Final_Report.tex) | Full report covering the analysis, recommendation, and M1–M7 deliverables |
+| M1 — Data quality and cleaning | [`notebooks/M1_data_cleaning.ipynb`](notebooks/M1_data_cleaning.ipynb) · [`data/cleaned/`](data/cleaned/) · [`results/m1/`](results/m1/) | Cleaning workflow, reusable cleaned tables, and quality summary |
+| M2 — Unit economics | [`notebooks/M2_unit_economics.ipynb`](notebooks/M2_unit_economics.ipynb) · [`results/m2/`](results/m2/) | Night/day, city, hour-band, and store-night economics |
+| M3 — Business questions | [`notebooks/M3ANALYSIS.ipynb`](notebooks/M3ANALYSIS.ipynb) · [`results/m3/`](results/m3/) | Answers to the 12 questions and supporting result tables |
+| M4 — Experiment analysis | [`notebooks/M4ANALYSIS.ipynb`](notebooks/M4ANALYSIS.ipynb) · [`results/m4/`](results/m4/) | Experiment effects, randomization checks, and weekly trends |
+| M5 — Dashboard | [`dashboard/app.py`](dashboard/app.py) · [`notebooks/M5_dashboard.ipynb`](notebooks/M5_dashboard.ipynb) · [`dashboard/`](dashboard/) | Streamlit app and the bundled files it reads; the notebook checks the bundle |
+| M6 — CFO memo | [`report/memo/`](report/memo/) — [`PDF`](report/memo/M6_CFO_Memo.pdf) · [`LaTeX source`](report/memo/M6_CFO_Memo.tex) | One-page decision memo |
+| M7 — AI judgment | [`report/ai-judgement/`](report/ai-judgement/) — [`PDF`](report/ai-judgement/M7_AI_Judgment.pdf) · [`LaTeX source`](report/ai-judgement/M7_AI_Judgment.tex) | How AI was used, checked, and where it was wrong |
+| Bonus analysis | [`notebooks/bonus_analysis.ipynb`](notebooks/bonus_analysis.ipynb) · [`results/bonus/`](results/bonus/) | Supplementary analysis and its output index and tables |
+| Source data | [`data/raw/`](data/raw/) | Original challenge files used by the analysis notebooks |
+
+**To reproduce the analysis:** run M1 first, then M2, then M3 and M4. The bonus notebook needs M1’s cleaned tables but rebuilds its economics itself. M5 is separate from the analysis run and uses the bundled dashboard files. See [Notebook run order](#notebook-run-order) for setup details.
+
 ## Decision in brief
 
 Keep night delivery only where order density has a credible path to covering store costs; **do not scale blanket free delivery**. Night orders produce positive variable contribution before the fixed night-store cost, but lose money after it. Free delivery lifts night order frequency, yet the lift fades by week 8 and treatment users generate less contribution.
