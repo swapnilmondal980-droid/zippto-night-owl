@@ -13,8 +13,8 @@ Start at the repository root on the `main` branch and open the linked folder or 
 | Final analysis report | [`report/final/`](report/final/) — [`PDF`](report/final/Zippto_Night_Owl_Final_Report.pdf) · [`LaTeX source`](report/final/Zippto_Night_Owl_Final_Report.tex) | Full report covering the analysis, recommendation, and M1–M7 deliverables |
 | M1 — Data quality and cleaning | [`notebooks/M1_data_cleaning.ipynb`](notebooks/M1_data_cleaning.ipynb) · [`data/cleaned/`](data/cleaned/) · [`results/m1/`](results/m1/) | Cleaning workflow, reusable cleaned tables, and quality summary |
 | M2 — Unit economics | [`notebooks/M2_unit_economics.ipynb`](notebooks/M2_unit_economics.ipynb) · [`results/m2/`](results/m2/) | Night/day, city, hour-band, and store-night economics |
-| M3 — Business questions | [`notebooks/M3ANALYSIS.ipynb`](notebooks/M3ANALYSIS.ipynb) · [`results/m3/`](results/m3/) | Answers to the 12 questions and supporting result tables |
-| M4 — Experiment analysis | [`notebooks/M4ANALYSIS.ipynb`](notebooks/M4ANALYSIS.ipynb) · [`results/m4/`](results/m4/) | Experiment effects, randomization checks, and weekly trends |
+| M3 — Business questions | [`notebooks/M3_business_questions.ipynb`](notebooks/M3_business_questions.ipynb) · [`results/m3/`](results/m3/) | Answers to the 12 questions and supporting result tables |
+| M4 — Experiment analysis | [`notebooks/M4_experiment_analysis.ipynb`](notebooks/M4_experiment_analysis.ipynb) · [`results/m4/`](results/m4/) | Experiment effects, randomization checks, and weekly trends |
 | M5 — Dashboard | [`dashboard/app.py`](dashboard/app.py) · [`notebooks/M5_dashboard.ipynb`](notebooks/M5_dashboard.ipynb) · [`dashboard/`](dashboard/) | Streamlit app and the bundled files it reads; the notebook checks the bundle |
 | M6 — CFO memo | [`report/memo/`](report/memo/) — [`PDF`](report/memo/M6_CFO_Memo.pdf) · [`LaTeX source`](report/memo/M6_CFO_Memo.tex) | One-page decision memo |
 | M7 — AI judgment | [`report/ai-judgement/`](report/ai-judgement/) — [`PDF`](report/ai-judgement/M7_AI_Judgment.pdf) · [`LaTeX source`](report/ai-judgement/M7_AI_Judgment.tex) | How AI was used, checked, and where it was wrong |
@@ -47,8 +47,8 @@ The full recommendation is to improve density selectively, using Bengaluru as th
 - [M7 AI judgment (PDF)](report/ai-judgement/M7_AI_Judgment.pdf)
 - [M1 data-cleaning notebook](notebooks/M1_data_cleaning.ipynb)
 - [M2 unit-economics notebook](notebooks/M2_unit_economics.ipynb)
-- [M3 business-questions notebook](notebooks/M3ANALYSIS.ipynb)
-- [M4 experiment notebook](notebooks/M4ANALYSIS.ipynb)
+- [M3 business-questions notebook](notebooks/M3_business_questions.ipynb)
+- [M4 experiment notebook](notebooks/M4_experiment_analysis.ipynb)
 - [M5 dashboard notebook](notebooks/M5_dashboard.ipynb)
 - [Bonus analysis notebook](notebooks/bonus_analysis.ipynb)
 
