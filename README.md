@@ -41,7 +41,7 @@ The full recommendation is to improve density selectively, using Bengaluru as th
 
 ## Deliverables
 
-- [Live Streamlit dashboard](https://zippto-night-owl-zmdjasu2plrynvqvwmydjl.streamlit.app)
+- [Live Streamlit dashboard](https://zippto-night-owl-yujrmze4w8hdqxcvgbfght.streamlit.app)
 - [Final analysis report (PDF)](report/final/Zippto_Night_Owl_Final_Report.pdf)
 - [M6 CFO decision memo (PDF)](report/memo/M6_CFO_Memo.pdf)
 - [M7 AI judgment (PDF)](report/ai-judgement/M7_AI_Judgment.pdf)
