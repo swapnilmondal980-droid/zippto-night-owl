@@ -146,22 +146,41 @@ The frequency effect fades over time: relative lift falls from 36.57% in week 1 
 
 The live dashboard includes filters for city, IST hour band, week, and experiment group; KPI cards for orders, GMV, AOV, contribution per order, repeat rate, and on-time rate; weekly trends; and city-to-store-to-order drill-down. Its GMV and AOV are explicitly **gross** measures; refund-adjusted metrics are reported separately in the analysis.
 
-To run the dashboard locally:
+## Reproduce the project locally
+
+The repository includes the raw challenge files in `data/raw/`, so you do not need to download or manually place the source data. Use Python 3.11, clone the public repository, and run commands from its root directory. The workflow below creates an isolated environment, installs the dashboard and analysis dependencies, and opens Jupyter:
 
 ```bash
+git clone https://github.com/swapnilmondal980-droid/zippto-night-owl.git
+cd zippto-night-owl
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt "pandas>=2.2" numpy scipy statsmodels jupyterlab ipykernel
+jupyter lab
+```
+
+On Windows PowerShell, activate the environment with `.venv\Scripts\Activate.ps1` instead of `source .venv/bin/activate`. If PowerShell blocks activation, use the Python executable inside `.venv` directly, for example `.venv\Scripts\python -m pip install ...` and `.venv\Scripts\jupyter lab`.
+
+In Jupyter, open each notebook under `notebooks/` and use **Run → Run All Cells**, from top to bottom. Run them in this order:
+
+1. [M1 — Data cleaning](notebooks/M1_data_cleaning.ipynb): reads `data/raw/` and regenerates the canonical tables in `data/cleaned/` and the quality outputs in `results/m1/`.
+2. [M2 — Unit economics](notebooks/M2_unit_economics.ipynb): uses M1’s cleaned tables and writes economics outputs to `results/m2/`.
+3. [M3 — Business questions](notebooks/M3_business_questions.ipynb) and [M4 — Experiment analysis](notebooks/M4_experiment_analysis.ipynb): use M1/M2 outputs and write to `results/m3/` and `results/m4/`.
+4. [Bonus analysis](notebooks/bonus_analysis.ipynb): uses M1’s cleaned tables, rebuilds economics without requiring M2, and writes to `results/bonus/`.
+5. [M5 — Dashboard checks](notebooks/M5_dashboard.ipynb): validates the compact files bundled in `dashboard/`; it is independent of the M1–M4 run order.
+
+Run all cells in a notebook before moving to the next one. Running M1–M4 or the bonus notebook regenerates their corresponding output files. The notebooks locate the project by its `data/` folder, so start Jupyter from the repository root (as above) or open the notebooks from `notebooks/`.
+
+To launch the dashboard locally after installing the dependencies:
+
+```bash
 streamlit run dashboard/app.py
 ```
 
-The dashboard uses the compact files already in `dashboard/`. To rebuild them from cleaned data, run `python dashboard/prepare.py data/cleaned`.
+The app uses the compact data files already in `dashboard/`, so rebuilding them is not normally required. To regenerate that bundle after running M1, run `python dashboard/prepare.py data/cleaned` from the repository root.
 
-## Notebook run order
-
-Run [M1](notebooks/M1_data_cleaning.ipynb) first to generate the canonical cleaned tables in `data/cleaned/`, then run [M2](notebooks/M2_unit_economics.ipynb) to generate the economics outputs in `results/m2/`. M3 and M4 use the M1/M2 outputs; the bonus notebook uses the M1 tables and rebuilds its economics, so it can run without M2. M5 checks the bundled dashboard files and points to the Streamlit app; the dashboard can also be run independently with the command above.
-
-The analysis notebooks require `pandas` (2.2 or newer) and `numpy`; M4 and the bonus analysis also use `scipy`, and M4 uses `statsmodels`. Install them with `python -m pip install "pandas>=2.2" numpy scipy statsmodels`. The root `requirements.txt` remains scoped to the Streamlit dashboard.
+The report PDFs are included in `report/`. To rebuild them from the LaTeX sources, install a LaTeX distribution with the packages used by each source and run `pdflatex -interaction=nonstopmode -halt-on-error <source>.tex` from that source’s directory. Run it twice for the final report to refresh its table of contents; compile `report/memo/M6_CFO_Memo.tex` before the final report because the report includes the M6 PDF. Compile `report/ai-judgement/M7_AI_Judgment.tex` separately for the M7 PDF. The committed PDFs can be read without installing LaTeX.
 
 ## Bonus work and limitations
 
