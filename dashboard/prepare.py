@@ -3,7 +3,7 @@ Build the compact files used by the Zippto Night Owl dashboard.
 
 Run from the project root:
 
-    python zippto_dashboard/prepare.py cleaned
+    python dashboard/prepare.py data/cleaned
 """
 
 import sys
@@ -28,7 +28,7 @@ PROJECT_DIR = SCRIPT_DIR.parent
 
 if len(sys.argv) != 2:
     raise SystemExit(
-        "Usage: python zippto_dashboard/prepare.py <data_dir>"
+        "Usage: python dashboard/prepare.py <data_dir>"
     )
 
 DATA_DIR = Path(sys.argv[1])

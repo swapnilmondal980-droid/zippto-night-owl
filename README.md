@@ -18,14 +18,14 @@ Keep night delivery only where order density has a credible path to covering sto
 | Free-delivery lift in night orders per assigned user | +14.86% |
 | Free-delivery effect on night contribution per assigned user | -Rs 19.17 |
 
-The full recommendation is to improve density selectively, using Bengaluru as the closest-to-break-even benchmark and focusing the strongest operating changes on Hyderabad and Gurugram. See the [one-page CFO memo](<M6 memo/Night Owl memo.pdf>) for the decision and risks.
+The full recommendation is to improve density selectively, using Bengaluru as the closest-to-break-even benchmark and focusing the strongest operating changes on Hyderabad and Gurugram. See the [one-page CFO memo](report/memo/Night%20Owl%20memo.pdf) for the decision and risks.
 
 ## Deliverables
 
 - [Live Streamlit dashboard](https://zippto-night-owl-zmdjasu2plrynvqvwmydjl.streamlit.app)
-- [Final analysis report (PDF)](Report/Zippto_Night_Owl_Final_Report.pdf)
-- [CFO decision memo (PDF)](<M6 memo/Night Owl memo.pdf>)
-- [AI judgment (PDF)](m7_ai_judgement/Ai%20judgement.pdf)
+- [Final analysis report (PDF)](report/final/Zippto_Night_Owl_Final_Report.pdf)
+- [CFO decision memo (PDF)](report/memo/Night%20Owl%20memo.pdf)
+- [AI judgment (PDF)](report/ai-judgement/Ai%20judgement.pdf)
 - [M1/M2 cleaning and unit-economics notebook](<notebooks/M1 and M2 analysis with data cleaning.ipynb>)
 - [M3 business-questions notebook](notebooks/M3ANALYSIS.ipynb)
 - [M4 experiment notebook](notebooks/M4ANALYSIS.ipynb)
@@ -51,11 +51,11 @@ The full recommendation is to improve density selectively, using Bengaluru as th
 | Test orders | 917 raw test rows (900 unique test IDs) | Exclude test orders from business and experiment analyses | No test orders in the analytical population |
 | Delivered population | 340,249 raw order rows | Apply the cleaning and exclusions above | 335,647 non-test transactions, including 316,981 delivered orders and 8,661 cancelled rows |
 
-Customer, rider, store, experiment-assignment, and rider-cost files had no reported data-quality issues. Detailed counts and fixes are in [`cleaned/m1_quality_summary.csv`](cleaned/m1_quality_summary.csv); the cleaning workflow is in the M1/M2 notebook.
+Customer, rider, store, experiment-assignment, and rider-cost files had no reported data-quality issues. Detailed counts and fixes are in [`data/cleaned/m1_quality_summary.csv`](data/cleaned/m1_quality_summary.csv); the cleaning workflow is in the M1/M2 notebook.
 
 ## Answers to the 12 business questions
 
-All answers are for cleaned, delivered orders unless stated otherwise. The complete answer table, including the query used for each answer, is [`m3_outputs/m3_answer_table.csv`](m3_outputs/m3_answer_table.csv).
+All answers are for cleaned, delivered orders unless stated otherwise. The complete answer table, including the query used for each answer, is [`results/m3/m3_answer_table.csv`](results/m3/m3_answer_table.csv).
 
 | # | Question | Answer |
 | ---: | --- | --- |
@@ -105,7 +105,7 @@ Contribution by IST hour band:
 | 16:00–19:59 | +Rs 97.48 |
 | 20:00–23:59 | +Rs 95.17 |
 
-The loss is concentrated in the 00:00–04:00 band. See [`m2_outputs/`](m2_outputs/) for city-, hour-, and store-level outputs.
+The loss is concentrated in the 00:00–04:00 band. See [`results/m2/`](results/m2/) for city-, hour-, and store-level outputs.
 
 ## Experiment readout (M4)
 
@@ -119,7 +119,7 @@ The experiment included 21,098 free-delivery users and 20,902 control users. Mea
 | Night contribution per assigned user | -Rs 24.58 | -Rs 5.41 | -Rs 19.17 (-Rs 20.50 to -Rs 17.84) | < 0.001 |
 | All-order contribution per assigned user | Rs 311.97 | Rs 326.13 | -Rs 14.16 (-Rs 20.39 to -Rs 7.93) | < 0.001 |
 
-The frequency effect fades over time: relative lift falls from 36.57% in week 1 to approximately zero in week 8. The treatment increases night ordering frequency but does not significantly change conversion or AOV, and it reduces contribution per assigned user. Results and balance checks are in [`m4_outputs/`](m4_outputs/).
+The frequency effect fades over time: relative lift falls from 36.57% in week 1 to approximately zero in week 8. The treatment increases night ordering frequency but does not significantly change conversion or AOV, and it reduces contribution per assigned user. Results and balance checks are in [`results/m4/`](results/m4/).
 
 ## Dashboard
 
@@ -130,17 +130,17 @@ To run the dashboard locally:
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -r zippto_dashboard/requirements.txt
-streamlit run zippto_dashboard/app.py
+python -m pip install -r requirements.txt
+streamlit run dashboard/app.py
 ```
 
-The dashboard uses the compact files already in `zippto_dashboard/`. To rebuild them from cleaned data, run `python zippto_dashboard/prepare.py cleaned`.
+The dashboard uses the compact files already in `dashboard/`. To rebuild them from cleaned data, run `python dashboard/prepare.py data/cleaned`.
 
 ## Bonus work and limitations
 
 - Checked whether night users also changed daytime ordering; the analysis does not establish a clear daytime-order effect.
 - Built a four-week night-demand forecast and backtest. A last-week baseline had 55-order MAE and 1.53% MAPE on the held-out backtest; the forecast is directional and based on a short history.
-- Added city/store break-even, store utilization, retention, treatment heterogeneity, sensitivity, and sample “ask the data” outputs under [`bonus_outputs/`](bonus_outputs/).
+- Added city/store break-even, store utilization, retention, treatment heterogeneity, sensitivity, and sample “ask the data” outputs under [`results/bonus/`](results/bonus/).
 - The repository includes example ask-the-data outputs, not a live natural-language chat interface.
 - AI assisted with analysis structure, Python code, debugging, and the Streamlit dashboard. Results were checked by rerunning calculations, reconciling output tables, checking formulas and data counts, and testing the dashboard. One concrete AI error was generating incorrect filenames and relative paths for the dashboard data; these were corrected after checking against the actual files.
 - The experiment observes only eight post-launch weeks. User-level confidence intervals may understate uncertainty from shocks shared across stores, cities, or dates.
@@ -150,16 +150,13 @@ The dashboard uses the compact files already in `zippto_dashboard/`. To rebuild 
 
 | Path | Contents |
 | --- | --- |
-| `cleaned/` | Cleaned analytical tables and M1 quality summary |
-| `m1_outputs/` | Data-quality and cleaned population outputs |
-| `m2_outputs/` | Unit economics by night/day, hour, city, and store |
-| `m3_outputs/` | Twelve-answer table and supporting results |
-| `m4_outputs/` | Experiment effects, randomization balance, and novelty trend |
-| `bonus_outputs/` | Forecast, break-even, retention, guardrails, and bonus analyses |
+| `dashboard/` | Streamlit app, compact dashboard data, and data-preparation script |
+| `data/raw/` | Original challenge datasets and questions |
+| `data/cleaned/` | Cleaned analytical tables and M1 quality summary |
 | `notebooks/` | Cleaning, core question, experiment, and bonus notebooks |
-| `zippto_dashboard/` | Streamlit dashboard and compact data files |
-| `Report/` | Final report PDF and source |
-| `M6 memo/` | CFO memo PDF and source |
-| `m7_ai_judgement/` | AI judgment PDF and source |
+| `report/` | Final report, CFO memo, and AI-judgment PDF/source files |
+| `results/m1/`–`results/m4/` | Data-quality, unit-economics, business-question, and experiment outputs |
+| `results/bonus/` | Forecast, break-even, retention, guardrails, and supplementary analyses |
+| `requirements.txt` | Python dependencies for the dashboard |
 
-The analysis notebooks contain paths from the original working environment; update their input-path cells when rerunning outside that environment. The dashboard has its own bundled compact inputs and is independently runnable using the steps above.
+The analysis notebooks read and write data under `data/` and `results/`. The dashboard has its own bundled compact inputs and is independently runnable using the steps above.

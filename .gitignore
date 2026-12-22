@@ -16,8 +16,6 @@ Thumbs.db
 *.tmp
 *.log
 
-raw/
-
 .pytest_cache/
 
 .vscode/

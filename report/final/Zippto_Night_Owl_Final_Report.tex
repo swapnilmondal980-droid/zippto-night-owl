@@ -164,12 +164,12 @@ The experiment compares customers assigned to \texttt{free\_delivery} and \textt
 The main cleaned and analytical outputs are:
 
 \begin{itemize}
-    \item \texttt{cleaned/delivered\_orders\_clean.csv}
-    \item \texttt{cleaned/refunds\_clean.csv}
-    \item \texttt{cleaned/customers\_clean.csv}
-    \item \texttt{cleaned/experiment\_assignment\_clean.csv}
-    \item \texttt{m2\_outputs/*}, \texttt{m3\_outputs/*}, and \texttt{m4\_outputs/*}
-    \item \texttt{zippto\_dashboard/*} for the deployed M5 dashboard
+    \item \texttt{data/cleaned/delivered\_orders\_clean.csv}
+    \item \texttt{data/cleaned/refunds\_clean.csv}
+    \item \texttt{data/cleaned/customers\_clean.csv}
+    \item \texttt{data/cleaned/experiment\_assignment\_clean.csv}
+    \item \texttt{results/m2/*}, \texttt{results/m3/*}, and \texttt{results/m4/*}
+    \item \texttt{dashboard/*} for the deployed M5 dashboard
 \end{itemize}
 
 % ============================================================
@@ -462,15 +462,13 @@ The recommended next step is a targeted experiment in selected cities/stores wit
 The final project repository contains the principal analysis and deployment artifacts used to reproduce the report:
 
 \begin{itemize}
-    \item \texttt{cleaned/}: cleaned transaction and supporting datasets.
-    \item \texttt{m1\_outputs/}: data-quality outputs.
-    \item \texttt{m2\_outputs/}: economics and store/city/hour analyses.
-    \item \texttt{m3\_outputs/}: business-question answer tables and supporting outputs.
-    \item \texttt{m4\_outputs/}: experiment effects, randomization balance, and novelty outputs.
+    \item \texttt{data/cleaned/}: cleaned transaction and supporting datasets.
+    \item \texttt{data/raw/}: source datasets and challenge questions.
+    \item \texttt{results/m1/}--\texttt{results/m4/}: data-quality, economics, business-question, and experiment outputs.
+    \item \texttt{results/bonus/}: forecast, break-even, and supplementary analyses.
     \item \texttt{notebooks/}: M1/M2, M3, M4, and bonus analysis notebooks.
-    \item \texttt{zippto\_dashboard/}: Streamlit application and compact dashboard data.
-    \item M6 memo: separate one-page CFO memo PDF/LaTeX artifact.
-    \item M7 AI judgment: separate one-page AI-judgment PDF/LaTeX artifact.
+    \item \texttt{dashboard/}: Streamlit application and compact dashboard data.
+    \item \texttt{report/}: final report, CFO memo, and AI-judgment artifacts.
 \end{itemize}
 
 \section{Reproducibility Notes}
