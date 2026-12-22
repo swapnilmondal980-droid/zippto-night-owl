@@ -1,0 +1,28 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[margin=0.8in]{geometry}\usepackage[T1]{fontenc}\usepackage{charter}\usepackage[scaled=0.92]{helvet}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{14263D}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\pagestyle{empty}
+\newcommand{\h}[1]{\vspace{4pt}{\sffamily\bfseries\color{ink}#1}\par\vspace{-2pt}}
+\begin{document}
+{\sffamily\bfseries\LARGE\color{ink} M7 -- AI Judgment}\\
+{\sffamily\small How AI was used, checked, and where it was wrong}
+
+\h{Where AI helped}
+AI helped accelerate the data-analysis workflow by structuring the M1--M4 analysis, writing and debugging Python code, calculating business and experiment metrics, and building the M5 Streamlit dashboard. It was particularly useful for turning the challenge requirements into reproducible checks and dashboard components. Building the Streamlit dashboard was new to me, so I relied on AI to learn how to deploy it and make it work.
+
+\h{How I checked it}
+I did not treat AI output as ground truth. I reran the code on the cleaned data, checked row counts and data-quality results, reconciled M2, M3 and M4 figures across outputs, and manually checked key formulas. I recomputed the 12 answers from the raw order file without using the cleaned files, and tested the deployed dashboard against known totals and city night economics. I also checked the actual project files, paths, columns and the GitHub and Streamlit deployment behaviour.
+
+\h{One place where AI was wrong: the key finding}
+A draft of the CFO memo said \textit{``at current costs, more volume alone will not close the gap.''} That is wrong. A night order earns Rs\,48.71 before store cost, which is positive, while the allocated store cost is Rs\,70.23 per order at today's volume. Night delivery would break even at about 42,300 orders over the period, 12,965 (44\%) more than the 29,343 delivered. The error would have pushed the CFO away from the right question: whether volume can grow without weakening per-order economics. A review of the draft caught it, I confirmed it from the M2 cost lines, and the memo now says extra volume could close the gap if store cost stays fixed and service quality holds.
+
+\h{Other places where it was wrong}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt,topsep=1pt]
+\item The AI-generated dashboard code used file names and paths that did not match the project (for example \texttt{cleaned/stores.csv} instead of \texttt{stores\_clean.csv}) and opened \texttt{cost\_sheet.json} with a relative path that failed on Streamlit Cloud. Running it against the real files and the deployed app caught this, and the app now resolves files relative to \texttt{app.py}.
+\item Early memo wording showed the order-lift confidence interval as ``not reported'' although M4 reports it (+0.067 to +0.126 orders per user), and one correction gave the store cost per order as Rs\,70.21 instead of Rs\,70.23.
+\end{itemize}
+
+\h{Judgment}
+AI was useful as a coding, analysis and debugging assistant, but its output needed independent verification. The final decisions and reported numbers rest on the actual data, reproduced calculations, cross-checks and deployment tests, not on AI suggestions alone. Use AI to accelerate analysis; use the data and reproducible checks to decide whether it is correct.
+\end{document}

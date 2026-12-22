@@ -18,14 +18,14 @@ Keep night delivery only where order density has a credible path to covering sto
 | Free-delivery lift in night orders per assigned user | +14.86% |
 | Free-delivery effect on night contribution per assigned user | -Rs 19.17 |
 
-The full recommendation is to improve density selectively, using Bengaluru as the closest-to-break-even benchmark and focusing the strongest operating changes on Hyderabad and Gurugram. See the [one-page CFO memo](report/memo/Night%20Owl%20memo.pdf) for the decision and risks.
+The full recommendation is to improve density selectively, using Bengaluru as the closest-to-break-even benchmark and focusing the strongest operating changes on Hyderabad and Gurugram. See the [M6 one-page CFO memo](report/memo/M6_CFO_Memo.pdf) for the decision and risks.
 
 ## Deliverables
 
 - [Live Streamlit dashboard](https://zippto-night-owl-zmdjasu2plrynvqvwmydjl.streamlit.app)
 - [Final analysis report (PDF)](report/final/Zippto_Night_Owl_Final_Report.pdf)
-- [CFO decision memo (PDF)](report/memo/Night%20Owl%20memo.pdf)
-- [AI judgment (PDF)](report/ai-judgement/Ai%20judgement.pdf)
+- [M6 CFO decision memo (PDF)](report/memo/M6_CFO_Memo.pdf)
+- [M7 AI judgment (PDF)](report/ai-judgement/M7_AI_Judgment.pdf)
 - [M1 data-cleaning notebook](notebooks/M1_data_cleaning.ipynb)
 - [M2 unit-economics notebook](notebooks/M2_unit_economics.ipynb)
 - [M3 business-questions notebook](notebooks/M3ANALYSIS.ipynb)
