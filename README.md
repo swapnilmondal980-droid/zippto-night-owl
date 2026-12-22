@@ -172,7 +172,7 @@ In Jupyter, open each notebook under `notebooks/` and use **Run → Run All Cell
 
 Run all cells in a notebook before moving to the next one. Running M1–M4 or the bonus notebook regenerates their corresponding output files. The notebooks locate the project by its `data/` folder, so start Jupyter from the repository root (as above) or open the notebooks from `notebooks/`.
 
-Code-cell outputs are hidden by default in Jupyter to keep the notebooks compact; the cells still execute normally. Use the cell's output toggle in Jupyter to reveal results when needed. Notebook outputs are also cleared from the committed files, so GitHub shows the clean notebooks without saved result blocks.
+The notebooks include saved outputs from a successful run. Jupyter collapses code-cell outputs by default to keep the notebooks compact; use a cell's output toggle to reveal its results. Running cells again refreshes their saved outputs.
 
 To launch the dashboard locally after installing the dependencies:
 
