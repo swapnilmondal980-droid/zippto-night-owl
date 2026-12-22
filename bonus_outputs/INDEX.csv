@@ -1,23 +1,23 @@
-output
-01_prelaunch_balance.csv
-02_experiment_effects_per_user.csv
-03_night_users_day_orders.csv
-04_night_user_order_mix.csv
-05_forecast_backtest.csv
-06_night_forecast_4_weeks.csv
-07_city_forecast.csv
-08_night_hour_profile.csv
-09_daily_demand_volatility.csv
-10_effect_by_city.csv
-11_effect_by_week.csv
-12_effect_by_prior_frequency.csv
-13_night_retention.csv
-14_concentration.csv
-15_guardrails.csv
-16_breakeven_overall.csv
-17_breakeven_by_city.csv
-18_breakeven_by_store.csv
-19_store_night_utilisation.csv
-20_sensitivity_grid.csv
-21_close_worst_stores.csv
-22_ask_data_examples.csv
+index,analysis,output
+1,Pre-launch balance between experiment arms,01_prelaunch_balance.csv
+2,Free-delivery effects on user-level outcomes,02_experiment_effects_per_user.csv
+3,Daytime ordering among night users (descriptive),03_night_users_day_orders.csv
+4,Order mix of customers who ordered at night,04_night_user_order_mix.csv
+5,Backtest of candidate weekly demand forecasts,05_forecast_backtest.csv
+6,Four-week night-demand forecast,06_night_forecast_4_weeks.csv
+7,Four-week demand forecast by city,07_city_forecast.csv
+8,Night demand and guardrails by hour,08_night_hour_profile.csv
+9,Daily night-demand volatility,09_daily_demand_volatility.csv
+10,Experiment effect by city,10_effect_by_city.csv
+11,Experiment effect by week,11_effect_by_week.csv
+12,Experiment effect by pre-launch order frequency,12_effect_by_prior_frequency.csv
+13,Night-order customer retention cohorts,13_night_retention.csv
+14,Concentration of night orders among customers,14_concentration.csv
+15,Refund and on-time guardrails,15_guardrails.csv
+16,Overall night break-even volume,16_breakeven_overall.csv
+17,Night break-even by city,17_breakeven_by_city.csv
+18,Night break-even by store,18_breakeven_by_store.csv
+19,"Complete store-night utilization, including zero-order nights",19_store_night_utilisation.csv
+20,Contribution sensitivity to volume and variable margin,20_sensitivity_grid.csv
+21,Illustrative worst-store closure scenario,21_close_worst_stores.csv
+22,Example keyword-based ask-the-data responses,22_ask_data_examples.csv
