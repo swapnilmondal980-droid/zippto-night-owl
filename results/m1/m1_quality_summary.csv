@@ -1,10 +1,12 @@
-Metric,Before,After / retained,Treatment
-Raw orders,340249,340249,Raw source retained
-Duplicate order IDs,3702,0,One duplicate copy removed per order_id
-Duplicate rows removed,3702,0,Removed after timestamp and city normalization
-Raw city spellings,13,4,Mapped to four canonical cities
-Rows with city spelling changed,102359,0,Canonical city mapping
-UTC timestamp rows,102224,0,Converted to IST in created_at_ist
-Refund rows,10128,10005,Retained as negative financial rows
-Test rows,917,0,Excluded from business analysis
-Delivered orders,321328,316981,Delivered subset after dedupe and test removal
+file,check,before_raw,after_cleaned,treatment
+orders.csv,Order rows,340249,335647,Remove duplicate copies and test orders
+orders.csv,Duplicate order IDs,3702,0,Normalize cities/timestamps and retain one row per ID
+orders.csv,Rows involved in duplicate IDs,7404,0,"Remove 3,702 extra rows"
+orders.csv,City spellings,13,4,"Standardize 102,359 rows to canonical cities"
+orders.csv,Rows with city spelling changed,102359,0,No noncanonical city values remain
+orders.csv,Raw UTC rows,102224,0,Convert legacy_pos timestamps to IST in created_at_ist
+orders.csv,Refund rows,10128,10005,Retain refunds; remove 123 duplicate rows
+orders.csv,Test rows,917,0,Exclude 900 unique test IDs
+orders.csv,Unique test IDs,900,0,All unique test orders are excluded after deduplication
+orders.csv,Cancelled rows,8793,8661,After deduplication and test removal; excluded from delivered orders
+orders.csv,Delivered orders,321328,316981,Delivered population after deduplication and test exclusion
