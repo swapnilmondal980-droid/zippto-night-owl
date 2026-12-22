@@ -26,9 +26,11 @@ The full recommendation is to improve density selectively, using Bengaluru as th
 - [Final analysis report (PDF)](report/final/Zippto_Night_Owl_Final_Report.pdf)
 - [CFO decision memo (PDF)](report/memo/Night%20Owl%20memo.pdf)
 - [AI judgment (PDF)](report/ai-judgement/Ai%20judgement.pdf)
-- [M1/M2 cleaning and unit-economics notebook](<notebooks/M1 and M2 analysis with data cleaning.ipynb>)
+- [M1 data-cleaning notebook](notebooks/M1_data_cleaning.ipynb)
+- [M2 unit-economics notebook](notebooks/M2_unit_economics.ipynb)
 - [M3 business-questions notebook](notebooks/M3ANALYSIS.ipynb)
 - [M4 experiment notebook](notebooks/M4ANALYSIS.ipynb)
+- [M5 dashboard notebook](notebooks/M5_dashboard.ipynb)
 - [Bonus analysis notebook](notebooks/bonus_analysis.ipynb)
 
 ## Definitions and method
@@ -51,7 +53,7 @@ The full recommendation is to improve density selectively, using Bengaluru as th
 | Test orders | 917 raw test rows (900 unique test IDs) | Exclude test orders from business and experiment analyses | No test orders in the analytical population |
 | Delivered population | 340,249 raw order rows | Apply the cleaning and exclusions above | 335,647 non-test transactions, including 316,981 delivered orders and 8,661 cancelled rows |
 
-Customer, rider, store, experiment-assignment, and rider-cost files had no reported data-quality issues. Detailed counts and fixes are in [`data/cleaned/m1_quality_summary.csv`](data/cleaned/m1_quality_summary.csv); the cleaning workflow is in the M1/M2 notebook.
+Customer, rider, store, experiment-assignment, and rider-cost files had no reported data-quality issues. Detailed counts and fixes are in [`data/cleaned/m1_quality_summary.csv`](data/cleaned/m1_quality_summary.csv); the cleaning workflow is in the [M1 notebook](notebooks/M1_data_cleaning.ipynb).
 
 ## Answers to the 12 business questions
 
@@ -136,6 +138,12 @@ streamlit run dashboard/app.py
 
 The dashboard uses the compact files already in `dashboard/`. To rebuild them from cleaned data, run `python dashboard/prepare.py data/cleaned`.
 
+## Notebook run order
+
+Run [M1](notebooks/M1_data_cleaning.ipynb) first to generate the canonical cleaned tables in `data/cleaned/`, then run [M2](notebooks/M2_unit_economics.ipynb) to generate the economics outputs in `results/m2/`. M3 and M4 use the M1/M2 outputs; the bonus notebook uses the M1 tables and rebuilds its economics, so it can run without M2. M5 checks the bundled dashboard files and points to the Streamlit app; the dashboard can also be run independently with the command above.
+
+The analysis notebooks require `pandas` (2.2 or newer) and `numpy`; M4 and the bonus analysis also use `scipy`, and M4 uses `statsmodels`. Install them with `python -m pip install "pandas>=2.2" numpy scipy statsmodels`. The root `requirements.txt` remains scoped to the Streamlit dashboard.
+
 ## Bonus work and limitations
 
 - Checked whether night users also changed daytime ordering; the analysis does not establish a clear daytime-order effect.
@@ -153,7 +161,7 @@ The dashboard uses the compact files already in `dashboard/`. To rebuild them fr
 | `dashboard/` | Streamlit app, compact dashboard data, and data-preparation script |
 | `data/raw/` | Original challenge datasets and questions |
 | `data/cleaned/` | Cleaned analytical tables and M1 quality summary |
-| `notebooks/` | Cleaning, core question, experiment, and bonus notebooks |
+| `notebooks/` | M1–M5 and bonus analysis notebooks |
 | `report/` | Final report, CFO memo, and AI-judgment PDF/source files |
 | `results/m1/`–`results/m4/` | Data-quality, unit-economics, business-question, and experiment outputs |
 | `results/bonus/` | Forecast, break-even, retention, guardrails, and supplementary analyses |
